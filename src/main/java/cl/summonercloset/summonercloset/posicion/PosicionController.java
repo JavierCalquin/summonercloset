@@ -10,14 +10,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/posiciones")
 public class PosicionController {
     
-    private final PosicionRepository repository;
+    private final PosicionService service;
 
-    public PosicionController(PosicionRepository repository) {
-        this.repository = repository;
+    public PosicionController(PosicionService service) {
+        this.service = service;
     }
 
     @GetMapping
     public List<Posicion> listar() {
-        return repository.findAll();
+        return service.listar();
     }
 }
