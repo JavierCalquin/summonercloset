@@ -274,7 +274,26 @@ public class DatosIniciales implements CommandLineRunner {
         if (skinRepository.count() > 0) {
             return;
         }
+        Campeon milio = campeonRepository.findById("milio").orElseThrow();
+        Campeon yunara = campeonRepository.findById("yunara").orElseThrow();
+        Campeon zaahen = campeonRepository.findById("zaahen").orElseThrow();
+
         List<Skin> skins = new ArrayList<>();
+
+        //Milio
+        skins.add(new Skin("Faerie Court Milio", "imagenes/campeones/Milio/Faerie_Court_Milio.webp", milio));
+        skins.add(new Skin("Milio", "imagenes/campeones/Milio/Milio.webp", milio));
+        skins.add(new Skin("Rain Shepherd Milio", "imagenes/campeones/Milio/Rain_Shepherd_Milio.webp", milio));
+        skins.add(new Skin("Winter Wonder Milio", "imagenes/campeones/Milio/Winter_Wonder_Milio.webp", milio));
+
+        //Yunara
+        skins.add(new Skin("Yunara", "imagenes/campeones/Yunara/Yunara.webp", yunara));
+        skins.add(new Skin("Spirit Blossom Springs Yunara", "imagenes/campeones/Yunara/Spirit_Blossom_Springs_Yunara.webp", yunara));
+        skins.add(new Skin("T1 Yunara", "imagenes/campeones/Yunara/T1_Yunara.webp", yunara));
+
+        //Zaahen
+        skins.add(new Skin("Zaahen", "imagenes/campeones/Zaahen/Zaahen.webp", zaahen));
+        skins.add(new Skin("Immortal Journey Zaahen", "imagenes/campeones/Zaahen/Immortal_Journey_Zaahen.webp", zaahen));
 
         skinRepository.saveAll(skins);
     }
@@ -283,8 +302,35 @@ public class DatosIniciales implements CommandLineRunner {
         if (chromaRepository.count() > 0) {
             return;
         }
+        Skin spiritBlossomYunara = skinRepository.findAll().stream()
+                .filter(s -> s.getName().equals("Spirit Blossom Springs Yunara"))
+                .findFirst()
+                .orElseThrow();
+
+        Skin t1Yunara = skinRepository.findAll().stream()
+                .filter(s -> s.getName().equals("T1 Yunara"))
+                .findFirst()
+                .orElseThrow();
+
         List<Chroma> chromas = new ArrayList<>();
 
+        //Chromas de Spirit Blossom Springs Yunara
+        chromas.add(new Chroma("Catseye", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Catseye).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Emerald", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Emerald).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Obsidian", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Obsidian).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Pearl", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Pearl).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Rose Quartz", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Rose_Quartz).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Ruby", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Ruby).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Sapphire", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Sapphire).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Tanzanite", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Tanzanite).webp", spiritBlossomYunara));
+
+        //Chromas de T1 Yunara
+        chromas.add(new Chroma("Catseye", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Catseye).webp", t1Yunara));
+        chromas.add(new Chroma("Elite", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Elite).webp", t1Yunara));
+        chromas.add(new Chroma("Pearl", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Pearl).webp", t1Yunara));
+        chromas.add(new Chroma("Rose Quartz", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Rose_Quartz).webp", t1Yunara));
+        chromas.add(new Chroma("Ruby", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Ruby).webp", t1Yunara));
+        chromas.add(new Chroma("Sapphire", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Sapphire).webp", t1Yunara));
 
         chromaRepository.saveAll(chromas);
     }
