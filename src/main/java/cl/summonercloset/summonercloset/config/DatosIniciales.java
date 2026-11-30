@@ -274,7 +274,26 @@ public class DatosIniciales implements CommandLineRunner {
         if (skinRepository.count() > 0) {
             return;
         }
+        Campeon milio = campeonRepository.findById("milio").orElseThrow();
+        Campeon yunara = campeonRepository.findById("yunara").orElseThrow();
+        Campeon zaahen = campeonRepository.findById("zaahen").orElseThrow();
+
         List<Skin> skins = new ArrayList<>();
+
+        //Milio
+        skins.add(new Skin("Faerie Court Milio", "imagenes/campeones/Milio/Faerie_Court_Milio.webp", milio));
+        skins.add(new Skin("Milio", "imagenes/campeones/Milio/Milio.webp", milio));
+        skins.add(new Skin("Rain Shepherd Milio", "imagenes/campeones/Milio/Rain_Shepherd_Milio.webp", milio));
+        skins.add(new Skin("Winter Wonder Milio", "imagenes/campeones/Milio/Winter_Wonder_Milio.webp", milio));
+
+        //Yunara
+        skins.add(new Skin("Yunara", "imagenes/campeones/Yunara/Yunara.webp", yunara));
+        skins.add(new Skin("Spirit Blossom Springs Yunara", "imagenes/campeones/Yunara/Spirit_Blossom_Springs_Yunara.webp", yunara));
+        skins.add(new Skin("T1 Yunara", "imagenes/campeones/Yunara/T1_Yunara.webp", yunara));
+
+        //Zaahen
+        skins.add(new Skin("Zaahen", "imagenes/campeones/Zaahen/Zaahen.webp", zaahen));
+        skins.add(new Skin("Immortal Journey Zaahen", "imagenes/campeones/Zaahen/Immortal_Journey_Zaahen.webp", zaahen));
 
         skinRepository.saveAll(skins);
     }
@@ -284,7 +303,6 @@ public class DatosIniciales implements CommandLineRunner {
             return;
         }
         List<Chroma> chromas = new ArrayList<>();
-
 
         chromaRepository.saveAll(chromas);
     }
