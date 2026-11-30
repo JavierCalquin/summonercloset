@@ -302,7 +302,35 @@ public class DatosIniciales implements CommandLineRunner {
         if (chromaRepository.count() > 0) {
             return;
         }
+        Skin spiritBlossomYunara = skinRepository.findAll().stream()
+                .filter(s -> s.getName().equals("Spirit Blossom Springs Yunara"))
+                .findFirst()
+                .orElseThrow();
+
+        Skin t1Yunara = skinRepository.findAll().stream()
+                .filter(s -> s.getName().equals("T1 Yunara"))
+                .findFirst()
+                .orElseThrow();
+
         List<Chroma> chromas = new ArrayList<>();
+
+        //Chromas de Spirit Blossom Springs Yunara
+        chromas.add(new Chroma("Catseye", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Catseye).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Emerald", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Emerald).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Obsidian", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Obsidian).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Pearl", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Pearl).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Rose Quartz", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Rose_Quartz).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Ruby", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Ruby).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Sapphire", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Sapphire).webp", spiritBlossomYunara));
+        chromas.add(new Chroma("Tanzanite", "imagenes/campeones/Yunara/Chromas/Yunara_SpiritBlossomSprings_(Tanzanite).webp", spiritBlossomYunara));
+
+        //Chromas de T1 Yunara
+        chromas.add(new Chroma("Catseye", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Catseye).webp", t1Yunara));
+        chromas.add(new Chroma("Elite", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Elite).webp", t1Yunara));
+        chromas.add(new Chroma("Pearl", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Pearl).webp", t1Yunara));
+        chromas.add(new Chroma("Rose Quartz", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Rose_Quartz).webp", t1Yunara));
+        chromas.add(new Chroma("Ruby", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Ruby).webp", t1Yunara));
+        chromas.add(new Chroma("Sapphire", "imagenes/campeones/Yunara/Chromas/Yunara_T1_(Sapphire).webp", t1Yunara));
 
         chromaRepository.saveAll(chromas);
     }
